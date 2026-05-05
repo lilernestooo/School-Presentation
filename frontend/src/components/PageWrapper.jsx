@@ -1,5 +1,3 @@
-// src/components/common/PageWrapper.jsx
-
 export default function PageWrapper({ children }) {
-    return <div className="page-wrapper">{children}</div>
-  }
+  return <div className="page-wrapper">{children}</div>
+}

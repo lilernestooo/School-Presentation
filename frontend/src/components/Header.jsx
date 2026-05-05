@@ -1,14 +1,13 @@
-// src/components/common/Header.jsx
 import { useLocation } from 'react-router-dom'
 import { ROUTES } from './../constants/routes'
 import { CURRENT_SY } from './../constants/schoolInfo'
 
 const PAGE_META = {
-  [ROUTES.DASHBOARD]:       { title: 'Dashboard Overview',    sub: 'Welcome to GEMS Admin Portal' },
-  [ROUTES.ENROLLMENT]:      { title: 'Enrollment Analytics',  sub: 'Student enrollment trends & grade distribution' },
-  [ROUTES.PERFORMANCE]:     { title: 'Performance Indicators',sub: 'Retention, dropouts & repeater tracking' },
-  [ROUTES.RESOURCES]:       { title: 'School Resources',      sub: 'Classrooms, seats & teacher-student ratio' },
-  [ROUTES.RECOMMENDATIONS]: { title: 'Recommendations',       sub: 'Data-driven insights & action plans' },
+  [ROUTES.DASHBOARD]:       { title: 'Dashboard Overview',     sub: 'Welcome to GEMS Admin Portal' },
+  [ROUTES.ENROLLMENT]:      { title: 'Enrollment Analytics',   sub: 'Student enrollment trends & grade distribution' },
+  [ROUTES.PERFORMANCE]:     { title: 'Performance Indicators', sub: 'Retention, dropouts & repeater tracking' },
+  [ROUTES.RESOURCES]:       { title: 'School Resources',       sub: 'Classrooms, seats & teacher-student ratio' },
+  [ROUTES.RECOMMENDATIONS]: { title: 'Recommendations',        sub: 'Data-driven insights & action plans' },
 }
 
 export default function Header() {

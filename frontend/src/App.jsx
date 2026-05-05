@@ -1,4 +1,4 @@
-// src/App.jsx
+import { useState } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Sidebar from './components/Sidebar'
 import Header  from './components/Header'
@@ -11,11 +11,13 @@ import Resources       from './pages/Resources'
 import Recommendations from './pages/Recommendations'
 
 export default function App() {
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
+
   return (
     <BrowserRouter>
       <div className="app-shell">
-        <Sidebar />
-        <div className="main-area">
+        <Sidebar onToggle={(collapsed) => setSidebarCollapsed(collapsed)} />
+        <div className={`main-area${sidebarCollapsed ? ' collapsed' : ''}`}>
           <Header />
           <main className="page-content">
             <Routes>
