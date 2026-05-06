@@ -1,13 +1,14 @@
-// src/pages/Performance.jsx
+// src/pages/performance/PerformanceAnalytics.jsx
 import { TrendingUp, TrendingDown, AlertTriangle, CheckCircle } from 'lucide-react'
-import StatCard from '../components/StatCard'
-import DropoutRepeaterChart from '../components/charts/DropoutRepeaterChart'
-import PerformanceTable from '../components/tables/PerformanceTable'
-import { usePerformance } from '../hooks/usePerformance'
-import { retentionRate, dropoutRate, repeaterRate } from '../utils/calculations'
-import { formatPercent } from '../utils/formatters'
 
-export default function Performance() {
+import StatCard             from '../../components/StatCard'
+import DropoutRepeaterChart from '../../components/charts/DropoutRepeaterChart'
+
+import { usePerformance }   from '../../hooks/usePerformance'
+import { retentionRate, dropoutRate, repeaterRate } from '../../utils/calculations'
+import { formatPercent }    from '../../utils/formatters'
+
+export default function PerformanceAnalytics() {
   const { data, trend, current, previous, loading, error } = usePerformance()
 
   if (loading) return <div className="loading-state">Loading performance data…</div>
@@ -22,6 +23,7 @@ export default function Performance() {
 
   return (
     <div className="page-wrapper">
+      {/* ── Stat Cards ── */}
       <div className="stats-grid">
         <StatCard
           color="green"
@@ -58,9 +60,10 @@ export default function Performance() {
         />
       </div>
 
+      {/* ── Dropout & Repeater Chart ── */}
       <DropoutRepeaterChart data={trend} />
 
-      {/* Trend analysis note */}
+      {/* ── Trend Analysis ── */}
       <div className="insight-card">
         <h3 className="chart-title" style={{ marginBottom: 12 }}>Trend Analysis</h3>
         <div className="insight-grid">
@@ -78,8 +81,6 @@ export default function Performance() {
           </div>
         </div>
       </div>
-
-      <PerformanceTable data={data} />
     </div>
   )
 }

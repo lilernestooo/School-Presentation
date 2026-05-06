@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { NavLink } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
 import {
   LayoutDashboard,
   Users,
@@ -10,17 +10,92 @@ import {
   CircleDot,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
+  BarChart2,
+  Table2,
 } from 'lucide-react'
 import { ROUTES } from './../constants/routes'
 import { SCHOOL_INFO, CURRENT_SY } from './../constants/schoolInfo'
 
-const NAV_ITEMS = [
-  { to: ROUTES.DASHBOARD,       label: 'Dashboard',       icon: LayoutDashboard },
-  { to: ROUTES.ENROLLMENT,      label: 'Enrollment',      icon: Users },
-  { to: ROUTES.PERFORMANCE,     label: 'Performance',     icon: TrendingUp },
-  { to: ROUTES.RESOURCES,       label: 'Resources',       icon: BookOpen },
-  { to: ROUTES.RECOMMENDATIONS, label: 'Recommendations', icon: Lightbulb },
+const MANAGE_ITEMS = [
+  {
+    label: 'Enrollment',
+    icon: Users,
+    base: ROUTES.ENROLLMENT,
+    children: [
+      { to: ROUTES.ENROLLMENT_ANALYTICS, label: 'Analytics', icon: BarChart2 },
+      { to: ROUTES.ENROLLMENT_TABLE,     label: 'Table Data', icon: Table2 },
+    ],
+  },
+  {
+    label: 'Performance',
+    icon: TrendingUp,
+    base: ROUTES.PERFORMANCE,
+    children: [
+      { to: ROUTES.PERFORMANCE_ANALYTICS, label: 'Analytics', icon: BarChart2 },
+      { to: ROUTES.PERFORMANCE_TABLE,     label: 'Table Data', icon: Table2 },
+    ],
+  },
+  {
+    label: 'Resources',
+    icon: BookOpen,
+    base: ROUTES.RESOURCES,
+    children: [
+      { to: ROUTES.RESOURCES_ANALYTICS, label: 'Analytics', icon: BarChart2 },
+      { to: ROUTES.RESOURCES_TABLE,     label: 'Table Data', icon: Table2 },
+    ],
+  },
 ]
+
+function DropdownItem({ item, collapsed }) {
+  const location = useLocation()
+  const isActive = location.pathname.startsWith(item.base)
+  const [open, setOpen] = useState(isActive)
+  const Icon = item.icon
+
+  return (
+    <div className="nav-dropdown">
+      <button
+        className={`nav-link nav-dropdown-trigger${isActive ? ' active' : ''}`}
+        onClick={() => !collapsed && setOpen(o => !o)}
+        title={collapsed ? item.label : undefined}
+        style={{ width: '100%', textAlign: 'left' }}
+      >
+        <Icon size={16} />
+        <span className="nav-link-label">{item.label}</span>
+        {!collapsed && (
+          <ChevronDown
+            size={13}
+            className="nav-dropdown-arrow"
+            style={{
+              marginLeft: 'auto',
+              flexShrink: 0,
+              transition: 'transform 0.2s ease',
+              transform: open ? 'rotate(180deg)' : 'rotate(0deg)',
+              opacity: 0.65,
+            }}
+          />
+        )}
+      </button>
+
+      {/* Sub-links — hidden when collapsed or closed */}
+      {!collapsed && open && (
+        <div className="nav-dropdown-children">
+          {item.children.map(({ to, label, icon: CIcon }) => (
+            <NavLink
+              key={to}
+              to={to}
+              className={({ isActive }) => `nav-link nav-child-link${isActive ? ' active' : ''}`}
+            >
+              <CIcon size={13} style={{ flexShrink: 0 }} />
+              <span className="nav-link-label">{label}</span>
+            </NavLink>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
 
 export default function Sidebar({ onToggle }) {
   const [collapsed, setCollapsed] = useState(false)
@@ -44,26 +119,45 @@ export default function Sidebar({ onToggle }) {
             <div className="school-id">ID: {SCHOOL_INFO.schoolId}</div>
           </div>
         </div>
-        <button className="sidebar-toggle" onClick={handleToggle} title={collapsed ? 'Expand' : 'Collapse'}>
+        <button
+          className="sidebar-toggle"
+          onClick={handleToggle}
+          title={collapsed ? 'Expand' : 'Collapse'}
+        >
           {collapsed ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
         </button>
       </div>
 
       {/* Nav */}
       <nav className="sidebar-nav">
-        <div className="nav-section-label">Main Menu</div>
-        {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
-          <NavLink
-            key={to}
-            to={to}
-            end={to === ROUTES.DASHBOARD}
-            className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
-            title={collapsed ? label : undefined}
-          >
-            <Icon size={16} />
-            <span className="nav-link-label">{label}</span>
-          </NavLink>
+        {/* ── Admin Dashboard ── */}
+        <div className="nav-section-label">Admin Dashboard</div>
+        <NavLink
+          to={ROUTES.DASHBOARD}
+          end
+          className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+          title={collapsed ? 'Dashboard' : undefined}
+        >
+          <LayoutDashboard size={16} />
+          <span className="nav-link-label">Dashboard</span>
+        </NavLink>
+
+        {/* ── Manage ── */}
+        <div className="nav-section-label">Manage</div>
+        {MANAGE_ITEMS.map(item => (
+          <DropdownItem key={item.base} item={item} collapsed={collapsed} />
         ))}
+
+        {/* ── Recommend ── */}
+        <div className="nav-section-label">Recommend</div>
+        <NavLink
+          to={ROUTES.RECOMMENDATIONS}
+          className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+          title={collapsed ? 'Recommendations' : undefined}
+        >
+          <Lightbulb size={16} />
+          <span className="nav-link-label">Recommendations</span>
+        </NavLink>
       </nav>
 
       {/* Footer */}
