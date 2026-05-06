@@ -185,7 +185,7 @@ export default function EnrollmentTablePage() {
           <Table
             columns={gradeColumns}
             dataSource={rows.map((g, i) => ({ ...g, key: g.grade || i }))}
-            pagination={false}
+            pagination={{ pageSize: 5 }}
             size="middle"
             bordered={false}
           />
