@@ -1,14 +1,21 @@
 // src/pages/enrollment/EnrollmentEditModal.jsx
-import { useState }       from 'react'
+import { useState } from 'react'
 import { X, Trash2, Save } from 'lucide-react'
 
-export default function EnrollmentEditModal({ record, total, onClose, onSave, onDelete }) {
+export default function EnrollmentEditModal({
+  record,
+  total,
+  onClose,
+  onSave,
+  onDelete
+}) {
   const [form, setForm] = useState({
-    grade:  record.grade  ?? '',
-    total:  record.total  ?? '',
-    male:   record.male   ?? '',
+    grade: record.grade ?? '',
+    total: record.total ?? '',
+    male: record.male ?? '',
     female: record.female ?? '',
   })
+
   const [confirmDelete, setConfirmDelete] = useState(false)
 
   const handleChange = (field, value) => {
@@ -26,8 +33,10 @@ export default function EnrollmentEditModal({ record, total, onClose, onSave, on
   }
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-box" onClick={e => e.stopPropagation()}>
+    <div className="modal-overlay">
+
+      {/* ── MAIN MODAL ── */}
+      <div className="modal-box">
 
         {/* ── Header ── */}
         <div className="modal-header">
@@ -35,8 +44,8 @@ export default function EnrollmentEditModal({ record, total, onClose, onSave, on
             <h2 className="modal-title">Edit Record</h2>
             <p className="modal-sub">Grade-level enrollment entry</p>
           </div>
+
           <div style={{ display: 'flex', gap: 8 }}>
-            {/* Delete trigger */}
             <button
               className="modal-icon-btn danger"
               title="Delete record"
@@ -44,8 +53,12 @@ export default function EnrollmentEditModal({ record, total, onClose, onSave, on
             >
               <Trash2 size={15} />
             </button>
-            {/* Close */}
-            <button className="modal-icon-btn" title="Close" onClick={onClose}>
+
+            <button
+              className="modal-icon-btn"
+              title="Close"
+              onClick={onClose}
+            >
               <X size={15} />
             </button>
           </div>
@@ -74,6 +87,7 @@ export default function EnrollmentEditModal({ record, total, onClose, onSave, on
                 onChange={e => handleChange('total', e.target.value)}
               />
             </div>
+
             <div className="modal-field">
               <label className="modal-label">Male</label>
               <input
@@ -84,6 +98,7 @@ export default function EnrollmentEditModal({ record, total, onClose, onSave, on
                 onChange={e => handleChange('male', e.target.value)}
               />
             </div>
+
             <div className="modal-field">
               <label className="modal-label">Female</label>
               <input
@@ -104,7 +119,11 @@ export default function EnrollmentEditModal({ record, total, onClose, onSave, on
                 className="modal-input"
                 readOnly
                 value={`${((Number(form.total) / total) * 100).toFixed(1)}%`}
-                style={{ background: '#f5f5f5', color: 'var(--text-muted)', cursor: 'not-allowed' }}
+                style={{
+                  background: '#f5f5f5',
+                  color: 'var(--text-muted)',
+                  cursor: 'not-allowed'
+                }}
               />
             </div>
           )}
@@ -112,7 +131,10 @@ export default function EnrollmentEditModal({ record, total, onClose, onSave, on
 
         {/* ── Footer ── */}
         <div className="modal-footer">
-          <button className="modal-btn ghost" onClick={onClose}>Cancel</button>
+          <button className="modal-btn ghost" onClick={onClose}>
+            Cancel
+          </button>
+
           <button className="modal-btn primary" onClick={handleSave}>
             <Save size={14} />
             Save Changes
@@ -121,27 +143,48 @@ export default function EnrollmentEditModal({ record, total, onClose, onSave, on
 
       </div>
 
-      {/* ── Delete Confirmation ── */}
+      {/* ── DELETE CONFIRMATION OVERLAY ── */}
       {confirmDelete && (
-        <div className="modal-confirm-overlay" onClick={e => e.stopPropagation()}>
-          <div className="modal-confirm-box">
+        <div className="modal-confirm-overlay">
+
+          <div
+            className="modal-confirm-box"
+            onClick={e => e.stopPropagation()}
+          >
+
             <div className="modal-confirm-icon">
               <Trash2 size={22} />
             </div>
-            <h3 className="modal-confirm-title">Delete Record?</h3>
+
+            <h3 className="modal-confirm-title">
+              Delete Record?
+            </h3>
+
             <p className="modal-confirm-desc">
               This will permanently remove <strong>{record.grade}</strong> from the grade-level breakdown. This action cannot be undone.
             </p>
+
             <div className="modal-footer" style={{ marginTop: 20 }}>
-              <button className="modal-btn ghost" onClick={() => setConfirmDelete(false)}>Cancel</button>
-              <button className="modal-btn danger" onClick={handleDelete}>
+              <button
+                className="modal-btn ghost"
+                onClick={() => setConfirmDelete(false)}
+              >
+                Cancel
+              </button>
+
+              <button
+                className="modal-btn danger"
+                onClick={handleDelete}
+              >
                 <Trash2 size={14} />
                 Delete
               </button>
             </div>
+
           </div>
         </div>
       )}
+
     </div>
   )
 }

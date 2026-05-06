@@ -52,74 +52,116 @@ export default function EnrollmentTablePage() {
 
   // ── Grade-level columns ──────────────────────────────────────
   const gradeColumns = [
+    // ─────────────────────────────
+    // GRADE LEVEL
+    // ─────────────────────────────
     {
-      title:     'Grade Level',
+      title: 'Grade Level',
       dataIndex: 'grade',
-      key:       'grade',
-      width:     160,
-      render: (text) => <span className="font-bold">{text}</span>,
-    },
-    {
-      title:     'Total',
-      dataIndex: 'total',
-      key:       'total',
-      align:     'right',
-      width:     100,
-      sorter:    (a, b) => a.total - b.total,
-      render: (value) => (
-        <span className="font-bold">{Number(value).toLocaleString()}</span>
+      key: 'grade',
+      width: 160,
+      align: 'center',
+      render: (text) => (
+        <span className="font-bold">
+          {text}
+        </span>
       ),
     },
+  
+    // ─────────────────────────────
+    // TOTAL
+    // ─────────────────────────────
     {
-      title:     'Male',
+      title: 'Total',
+      dataIndex: 'total',
+      key: 'total',
+      width: 110,
+      align: 'center',
+      sorter: (a, b) => (a.total || 0) - (b.total || 0),
+      render: (value) => (
+        <span className="font-bold">
+          {Number(value || 0).toLocaleString()}
+        </span>
+      ),
+    },
+  
+    // ─────────────────────────────
+    // MALE
+    // ─────────────────────────────
+    {
+      title: 'Male',
       dataIndex: 'male',
-      key:       'male',
-      align:     'right',
-      width:     100,
+      key: 'male',
+      width: 110,
+      align: 'center',
       render: (value) => (
         <span style={{ color: '#6d28d9', fontWeight: 500 }}>
-          {Number(value).toLocaleString()}
+          {Number(value || 0).toLocaleString()}
         </span>
       ),
     },
+  
+    // ─────────────────────────────
+    // FEMALE
+    // ─────────────────────────────
     {
-      title:     'Female',
+      title: 'Female',
       dataIndex: 'female',
-      key:       'female',
-      align:     'right',
-      width:     100,
+      key: 'female',
+      width: 110,
+      align: 'center',
       render: (value) => (
         <span style={{ color: '#e11d48', fontWeight: 500 }}>
-          {Number(value).toLocaleString()}
+          {Number(value || 0).toLocaleString()}
         </span>
       ),
     },
+  
+    // ─────────────────────────────
+    // % OF SCHOOL
+    // ─────────────────────────────
     {
-      title:  '% of School',
-      key:    'percent',
-      align:  'center',
-      width:  120,
+      title: '% of School',
+      key: 'percent',
+      width: 130,
+      align: 'center',
       render: (_, record) => {
-        const percent = schoolTotal ? (record.total / schoolTotal) * 100 : 0
-        return <span className="table-badge neutral">{formatPercent(percent)}</span>
+        const percent = schoolTotal
+          ? (record.total / schoolTotal) * 100
+          : 0;
+  
+        return (
+          <span className="table-badge neutral">
+            {formatPercent(percent)}
+          </span>
+        );
       },
     },
+  
+    // ─────────────────────────────
+    // ACTION
+    // ─────────────────────────────
     {
-      title:  'Action',
-      key:    'action',
-      align:  'center',
-      width:  80,
+      title: 'Action',
+      key: 'action',
+      width: 90,
+      align: 'center',
       render: (_, record) => (
         <button
           onClick={() => setEditRecord(record)}
           title="View / Edit record"
           className="tbl-action-btn"
+          style={{
+            display: 'flex',
+            justifyContent: 'center',
+            margin: '0 auto',
+          }}
         >
           <Info size={14} />
         </button>
       ),
     },
-  ]
+  ];
 
   return (
     <div className="page-wrapper">
